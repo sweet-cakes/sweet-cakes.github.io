@@ -146,7 +146,6 @@ h1 em { font-weight: 600; letter-spacing: -.06em }
 .copy p { font-size: clamp(16px,1.35vw,20px); line-height: 1.55; margin: 0 0 1.6em }
 .picture { position: relative; align-self: center }
 .cake { display: block; width: 90%; height: auto; margin: 0 0 0 8%; filter: drop-shadow(0 13px 10px #56442b18) }
-.hero-credit { display: block; text-align: center; margin: 14px 0 0 6%; color: #646451; font-size: 12px }
 .cake.custom-cover { width: 81%; margin: 0 0 0 18%; aspect-ratio: 1.06; object-fit: cover; border-radius: 50% 50% 22px 22px }
 .note { position: absolute; top: 2%; left: -3%; font: 500 clamp(31px,3.15vw,50px)/1 Caveat,cursive; color: var(--emerald); transform: rotate(-11deg) }
 .note svg { position: absolute; top: 115%; left: 35%; width: 68%; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(16deg) }
@@ -160,15 +159,16 @@ h2 { color: var(--emerald); font-size: clamp(50px,5vw,76px); line-height: 1; let
 }
 .rays::after { transform: scaleX(-1) }
 .caption { margin-top: 12px; color: #565a45; font-size: 14px }
-.gallery { margin-top: 38px; position: relative }
-.cards { display: grid; grid-auto-columns: calc((100% - 60px)/4); grid-auto-flow: column; gap: 20px; overflow: hidden; padding-block: 6px; touch-action: pan-y pinch-zoom }
-.card .badge { position: absolute; bottom: 10px; right: 10px; color: var(--dark); border-radius: 20px; background: var(--paper); padding: 3px 10px; font-size: 12px }
-.card { color: var(--dark); font-size: 18px; font-weight: 700; min-width: 0 }
+.gallery { margin: 38px auto 0; position: relative; max-width: 1110px }
+.cards:has(.card:only-child) { justify-content: center }
+.cards:has(.card:nth-child(2):last-child) { justify-content: center }
+.cards { display: grid; grid-auto-columns: calc((100% - 40px)/3); grid-auto-flow: column; gap: 20px; overflow: hidden; padding-block: 6px; touch-action: pan-y pinch-zoom }
+.card { color: var(--dark); font: 650 clamp(25px, 2.45vw, 36px)/1.08 Cormorant, Georgia, serif; letter-spacing: -.035em; min-width: 0; align-self: start }
 .card:focus-visible { outline-offset: -3px }
 .photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 45% 45% 16px 16px; background: #dfe1cf; margin-bottom: 16px }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s }
 .card:hover img { transform: scale(1.045) }
-.card small { display: block; font-size: 14px; font-weight: 500 }
+.card small { display: block; margin-top: 10px; font: 650 16px/1.5 Manrope,sans-serif; color: var(--emerald); letter-spacing: 0 }
 .round { background: var(--paper); color: var(--berry); justify-content: center; border-radius: 50%; width: 46px; height: 46px }
 .gallery .round { position: absolute; top: calc(50% - 46px) }
 .previous { left: -58px }
@@ -192,10 +192,19 @@ body:has(dialog[open]) { overflow: hidden }
 dialog { border: 0; padding: 44px 32px 32px; width: min(460px,94%); max-height: 93dvh; border-radius: 24px; text-align: center; color: inherit; background: var(--paper) }
 dialog::backdrop { background: #41172580 }
 .close { position: absolute; z-index: 1; top: 8px; right: 8px; width: 38px; height: 38px }
-#detail { padding-top: 32px }
-#detail .photo { border-radius: 15px; aspect-ratio: auto; background: transparent }
-#detail .photo img { height: auto; max-height: 54dvh; object-fit: contain }
-#detail .caption { margin-top: 0 }
+#detail { padding-top: 24px }
+#detail .photo { margin: 0 auto; border-radius: 14px; width: min(100%, 41dvh) }
+#detail #views { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 14px }
+#views button { border-radius: 10px; padding: 2px; border: 2px solid transparent }
+#views button[aria-pressed=true] { border-color: var(--emerald) }
+#photo { touch-action: pan-y pinch-zoom }
+.photo img[src*="plombir-box.webp"] { object-position: center bottom }
+.photo img[src*="plombir-original.webp"], .photo img[src*="medovik-birthday.webp"] { object-position: center 78% }
+#detail #views .photo { width: 44px; border-radius: 6px }
+#photo-caption { margin: 6px 0 12px; font-size: 13px }
+#design { font-size: 34px; margin: 8px 0 }
+#description { font-size: 15px; margin-top: 10px }
+#portion { font-weight: 700; color: var(--emerald) }
 dialog .btn { font-size: 16px; min-height: 52px; width: 100%; margin-top: 20px }
 label { text-align: left; display: block; font-size: 14px; font-weight: 700; margin-top: 12px; flex: 1; min-width: 0 }
 input, select, textarea { display: block; border: 1px solid var(--edge); font-size: 16px; font-weight: 500; width: 100%; padding: 10px; color: inherit; background: white; border-radius: 10px; margin-top: 4px; min-height: 46px }
@@ -223,7 +232,6 @@ dialog .channels .btn { margin: 0 }
   .actions { gap: 15px }
   header .city { display: none }
   .copy { padding-left: 0 }
-  .cards { grid-auto-columns: calc((100% - 40px)/3) }
   .previous { left: -20px }
   .next { right: -20px }
   .note { top: -5% }
@@ -248,7 +256,7 @@ dialog .channels .btn { margin: 0 }
   .split { gap: 6%; padding: 78px 0 98px }
   summary { font-size: 18px }
   ol { gap: 3%; font-size: 15px }
-  .card { font-size: 16px }
+  .card { font-size: 22px }
 }
 @media (max-width: 680px) {
   .intro { display: flex; flex-direction: column; padding: 34px 0 43px }
@@ -260,7 +268,6 @@ dialog .channels .btn { margin: 0 }
   .btn:not(.small) { font-size: 16px; min-height: 52px; padding-inline: 24px; gap: 14px }
   .picture { width: min(100%,440px); margin-top: 24px }
   .cake { width: 94%; margin: 2% 3% 0 }
-  .hero-credit { margin: 12px 0 4px; font-size: 11px }
   .cake.custom-cover { width: 84%; margin: 8% auto 5%; aspect-ratio: 1 }
   .note { left: 0; top: -4%; font-size: clamp(22px,6.4vw,32px) }
   .pattern { mask-image: radial-gradient(ellipse 40% 42% at 50% 30%, #0001 10%, #000 100%) }
@@ -271,7 +278,9 @@ dialog .channels .btn { margin: 0 }
   .caption { font-size: 13px }
   .gallery { margin-top: 22px; padding-bottom: 56px }
   .cards { grid-auto-columns: calc((100% - 12px)/2); gap: 12px }
-  .card { font-size: 14px; align-self: start }
+  .card { font-size: clamp(20px,5vw,25px) }
+  .card small { font-size: 13px; margin-top: 7px }
+  .gallery:has(.next[hidden]) { padding-bottom: 0 }
   .gallery .round { top: auto; bottom: 0; width: 42px; height: 42px }
   .previous { left: calc(50% - 50px) }
   .next { right: calc(50% - 50px) }

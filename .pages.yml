@@ -5,32 +5,52 @@ media:
 
 content:
   - name: cakes
-    label: Торты
+    label: Торты и десерты
     type: file
     path: content/cakes.json
     list: true
     fields:
       - name: name
-        label: Название торта
+        label: Название
         type: string
         required: true
       - name: photo
-        label: Фотография
+        label: Фото для витрины
         type: image
         required: true
-        description: Лучше выбрать фото, где торт в центре.
+        description: Лучше выбрать фото, где десерт в центре.
+      - name: caption
+        label: Подпись к фото
+        type: string
+      - name: size
+        label: Вес или количество
+        type: string
+        description: Например, «2,5 кг» или «6 шт.»
       - name: price
         label: Цена
         type: string
         description: Например, «от 1 800 ₽» или «2 000 ₽ за кг». Можно оставить пустым.
       - name: detail
-        label: Размер, вес или описание
+        label: Описание
         type: text
-      - name: sample
-        label: Изображение создано ИИ
+      - name: set
+        label: Набор десертов
         type: boolean
         default: false
-        description: Для своего фото выключите эту отметку.
+        description: Вместо количества гостей покупатель сможет указать число упаковок.
+      - name: views
+        label: Дополнительные фотографии
+        type: object
+        list: true
+        fields:
+          - name: photo
+            label: Фото
+            type: image
+            required: true
+          - name: caption
+            label: Подпись
+            type: string
+            description: Например, «В разрезе» или «В коробке».
   - name: flavors
     label: Начинки
     type: file
@@ -59,7 +79,7 @@ content:
       - name: photo
         label: Своя фотография торта
         type: image
-        description: Выберите свою работу с тортом по центру. Если поле пустое, показывается пример с отметкой ИИ.
+        description: Если поле пустое, на обложке появится первый десерт из каталога.
       - name: description
         label: Что изображено на фотографии
         type: string

@@ -1,6 +1,61 @@
 [
-  { "name": "Бенто с вишней", "photo": "/photos/bento.webp", "sample": true },
-  { "name": "Сердце с вишнями", "photo": "/photos/heart.webp", "sample": true },
-  { "name": "Розовый с бантами", "photo": "/photos/bows.webp", "sample": true },
-  { "name": "Шоколад и ягоды", "photo": "/photos/chocolate.webp", "sample": true }
+  {
+    "name": "Сникерс",
+    "photo": "/photos/snickers-slice.webp",
+    "caption": "Разрез · с ретушью",
+    "size": "2,5 кг",
+    "price": "3 000 ₽",
+    "detail": "Между шоколадными коржами — нежный крем, мягкая домашняя карамель и дроблёные орехи.",
+    "views": [
+      { "photo": "/photos/snickers-gift.webp", "caption": "В подарочной коробке" },
+      { "photo": "/photos/snickers-inside.webp", "caption": "Разрез без ретуши" }
+    ]
+  },
+  {
+    "name": "Медовик",
+    "photo": "/photos/medovik.webp",
+    "caption": "Оформление · с ретушью",
+    "size": "2,5 кг",
+    "price": "3 000 ₽",
+    "detail": "Тонкие коржи на натуральном мёде пропитываю кремом из сметаны и сахара. Торт получается мягким, с лёгкой кислинкой.",
+    "views": [
+      { "photo": "/photos/medovik-slice.webp", "caption": "Разрез · с ретушью" },
+      { "photo": "/photos/medovik-birthday.webp", "caption": "Оформление без ретуши" },
+      { "photo": "/photos/medovik-inside.webp", "caption": "Разрез без ретуши" }
+    ]
+  },
+  {
+    "name": "Шоколадные медианты",
+    "photo": "/photos/mediants.webp",
+    "caption": "Медианты · с ретушью",
+    "size": "6 шт.",
+    "price": "1 500 ₽",
+    "set": true,
+    "detail": "Шоколадные колечки с воздушным рисом, сублимированной малиной и зёрнами граната. В коробке шесть штук.",
+    "views": [
+      { "photo": "/photos/mediants-raspberry.webp", "caption": "Малина и гранат" },
+      { "photo": "/photos/mediants-box.webp", "caption": "Подарочная упаковка" }
+    ]
+  },
+  {
+    "name": "Пломбир",
+    "photo": "/photos/plombir.webp",
+    "caption": "Оформление · с ретушью",
+    "detail": "Бисквитный торт с прослойкой «Пломбир». По краю — кремовые завитки и зёрна граната.",
+    "views": [
+      { "photo": "/photos/plombir-box.webp", "caption": "Порция в коробке" },
+      { "photo": "/photos/plombir-original.webp", "caption": "Оформление без ретуши" }
+    ]
+  },
+  {
+    "name": "Молочная птичка",
+    "photo": "/photos/milk.webp",
+    "caption": "Разрез · с ретушью",
+    "size": "2,5 кг",
+    "price": "3 000 ₽",
+    "detail": "Три тонких бисквитных коржа и два слоя воздушного молочного суфле. Сверху — голубика.",
+    "views": [
+      { "photo": "/photos/milk-original.webp", "caption": "Разрез без ретуши" }
+    ]
+  }
 ]

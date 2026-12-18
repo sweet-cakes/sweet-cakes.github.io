@@ -34,6 +34,7 @@ function catalog(name) {
     if (!item.name?.trim()) throw new Error('Заполните название в ' + name);
     if (!item.photo && name === 'flavors') continue;
     item.photo = photoPath(item.photo);
+    for (const view of item.views || []) view.photo = photoPath(view.photo);
   }
   return items;
 }

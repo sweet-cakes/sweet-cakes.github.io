@@ -5,12 +5,12 @@ const all = selector => document.querySelectorAll(selector);
 const { city, cakes, flavors, paused, notice } = bakery;
 const brand = "Нужен тортик";
 const photoURL = path => path.startsWith("photos/") ? path.split("/").map(encodeURIComponent).join("/") : path;
-if (bakery.cover?.photo) {
-  const cover = $(".cake");
-  cover.src = photoURL(bakery.cover.photo);
-  cover.alt = bakery.cover.description || "Торт домашней кондитерской «Нужен тортик»";
-  cover.classList.add("custom-cover");
-  $(".hero-credit").hidden = true;
+const hero = bakery.cover?.photo ? bakery.cover : cakes[0];
+if (hero) {
+  $(".cake").src = photoURL(hero.photo);
+  $(".cake").alt = hero.description || hero.name || brand;
+} else {
+  $(".picture").hidden = true;
 }
 document.title = brand + " — домашние торты на заказ" + (city ? " · " + city : "");
 all("[data-name]").forEach(el => el.textContent = brand);
@@ -102,7 +102,7 @@ for (const container of all(".channels")) {
   if (!available && !container.closest("dialog")) {
     const button = document.createElement("button");
     button.className = "btn";
-    button.textContent = "Обсудить тортик";
+    button.textContent = "Обсудить заказ";
     button.onclick = () => startOrder();
     container.append(button);
   }
@@ -119,8 +119,10 @@ if (paused) $("#request-title").textContent = "Приём заказов";
 $("#share").hidden = $("#share-hint").hidden = !max;
 function startOrder(cake, flavor) {
   document.querySelector("dialog[open]")?.close();
-  if (cake) $("#type").value = cake;
-  if (flavor) $("#flavor").value = flavor;
+  if (cake || flavor) {
+    $("#type").value = cake || "";
+    $("#flavor").value = flavor || "";
+  }
   $("#draft").open = false;
   const now = new Date();
   date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -129,21 +131,58 @@ function startOrder(cake, flavor) {
 }
 all("[data-order]").forEach(button => button.onclick = () => startOrder());
 
-function makePhoto(cake) {
+function makePhoto(cake, alt = "") {
   const photo = document.createElement("span");
   photo.className = "photo";
   const image = new Image();
-  image.alt = "";
+  image.alt = alt;
   image.loading = "lazy";
   image.src = photoURL(cake.photo);
   photo.append(image);
   return photo;
 }
 
-const samples = cakes.filter(cake => cake.sample);
-$("#gallery-title").textContent = samples.length ? "Идеи оформления" : "Мои работы";
-$("#disclosure").hidden = !samples.length;
-if (samples.length < cakes.length) $("#disclosure").textContent = "Примеры с пометкой «ИИ» созданы для вдохновения";
+function showDessert(cake) {
+  const views = [cake, ...(cake.views || [])];
+  const thumbs = $("#views");
+  thumbs.replaceChildren();
+  thumbs.hidden = views.length < 2;
+  let selected = 0;
+  function select(index) {
+    selected = index;
+    const view = views[index];
+    $("#photo").replaceChildren(makePhoto(view, [cake.name, view.caption].filter(Boolean).join(" — ")));
+    $("#photo-caption").textContent = view.caption || "";
+    for (const [i, thumb] of Array.from(thumbs.children).entries()) {
+      thumb.setAttribute("aria-pressed", String(i === index));
+    }
+  }
+  $("#photo").ontouchstart = event => {
+    const start = event.touches[0];
+    $("#photo").ontouchend = end => {
+      const dx = end.changedTouches[0].clientX - start.clientX;
+      const dy = end.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy))) {
+        select((selected + (dx < 0 ? 1 : -1) + views.length) % views.length);
+      }
+    };
+  };
+  views.forEach((view, index) => {
+    const thumb = document.createElement("button");
+    thumb.setAttribute("aria-label", view.caption || "Фото " + (index + 1));
+    thumb.append(makePhoto(view));
+    thumb.onclick = () => select(index);
+    thumbs.append(thumb);
+  });
+  select(0);
+  $("#design").textContent = cake.name;
+  $("#portion").textContent = [cake.size, cake.price].filter(Boolean).join(" · ");
+  $("#description").textContent = cake.detail || "";
+  $("#like").onclick = () => startOrder(cake.name);
+  detail.showModal();
+  detail.scrollTop = 0;
+}
+
 if (!cakes.length) {
   $("#ideas").hidden = true;
   $("nav a[href='#ideas']").hidden = true;
@@ -155,31 +194,17 @@ if (!flavors.length) {
   $("nav a[href='#flavors']").hidden = true;
 }
 for (const cake of cakes) {
-  const label = cake.name + (cake.price ? " · " + cake.price : "");
-  $("#type").add(new Option(label, cake.name));
+  const meta = [cake.size, cake.price].filter(Boolean).join(" · ");
+  $("#type").add(new Option([cake.name, meta].filter(Boolean).join(" · "), cake.name));
   const card = document.createElement("button");
   card.className = "card";
   card.append(makePhoto(cake), cake.name);
-  if (cake.sample) {
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = "ИИ";
-    card.firstChild.append(badge);
-  }
-  if (cake.price) {
+  if (meta) {
     const price = document.createElement("small");
-    price.textContent = cake.price;
+    price.textContent = meta;
     card.append(price);
   }
-  card.onclick = () => {
-    $("#photo").replaceChildren(makePhoto(cake));
-    $("#demo-label").hidden = !cake.sample;
-    $("#description").hidden = !cake.detail;
-    $("#description").textContent = cake.detail || "";
-    $("#design").textContent = label;
-    $("#like").onclick = () => startOrder(cake.name);
-    detail.showModal();
-  };
+  card.onclick = () => showDessert(cake);
   gallery.append(card);
 }
 
@@ -220,9 +245,9 @@ for (const flavor of flavors) {
   const button = document.createElement("button");
   button.className = "link";
   button.textContent = "Обсудить начинку";
-  button.onclick = () => startOrder(null, flavor.name);
+  button.onclick = () => startOrder(cakes.find(cake => !cake.set && cake.name === flavor.name)?.name, flavor.name);
   row.append(title);
-  if (flavor.photo) row.append(makePhoto(flavor));
+  if (flavor.photo) row.append(makePhoto(flavor, flavor.name + " в разрезе"));
   row.append(text, button);
   $("#options").append(row);
 }
@@ -230,18 +255,26 @@ for (const flavor of flavors) {
 const message = $("#message");
 function updateDraft() {
   const cake = $("#type").value;
-  const flavor = $("#flavor").value;
+  const isSet = Boolean(cakes.find(item => item.name === cake)?.set);
+  const fixedFlavor = flavors.some(item => item.name === cake);
+  const chooseFlavor = flavors.length > 0 && !isSet && !fixedFlavor;
+  $("#flavor").parentElement.hidden = !chooseFlavor;
+  $("#guest-count").hidden = $("#guests").disabled = isSet;
+  $("#pack-count").hidden = $("#packs").disabled = !isSet;
+  if (available) $("#contact-tip").textContent = isSet
+    ? "Напишите, сколько коробок нужно и на какую дату."
+    : "Напишите дату и число гостей. Я помогу с размером и оформлением.";
+  const flavor = chooseFlavor ? $("#flavor").value : "";
   const day = date.value.split("-").reverse().join(".");
-  const guests = $("#guests").value;
+  const amount = isSet ? $("#packs").value : $("#guests").value;
   $("#selection").textContent = [cake, flavor].filter(Boolean).join(" · ");
   $("#selection").hidden = !(cake || flavor) || paused;
   message.value = [
-    "Здравствуйте! Хочу заказать торт" + (day ? " на " + day : "") + ".",
-    guests && "Гостей — " + guests + ".",
-    cake && "Нравится оформление «" + cake + "».",
+    "Здравствуйте! Хочу заказать " + (cake ? "«" + cake + "»" : "десерт") + (day ? " на " + day : "") + ".",
+    amount && (isSet ? "Коробок — " : "Гостей — ") + amount + ".",
     flavor && "Начинка — " + flavor + ".",
     $("#extra").value.trim(),
-    day ? "Свободна ли дата и сколько будет стоить торт?" : "Подскажите, пожалуйста, стоимость."
+    day ? "Получится приготовить к этой дате?" : "Подскажите, пожалуйста, ближайшую свободную дату."
   ].filter(Boolean).join("\n");
   $("#status").textContent = "";
   message.hidden = true;
