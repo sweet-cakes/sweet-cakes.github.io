@@ -80,12 +80,14 @@
 }
 
 :root {
-  --berry: #ac1c38;
-  --dark: #8d142c;
-  --text: #48262a;
-  --paper: #fff9ef;
-  --pink: #fce1e2;
-  --edge: #e9c2c0;
+  --berry: #792438;
+  --emerald: #145444;
+  --olive: #666b41;
+  --dark: #5c1f2c;
+  --text: #34352c;
+  --paper: #fbf9f2;
+  --sage: #e8ebde;
+  --edge: #d3d5bd;
   scroll-behavior: smooth;
 }
 * { box-sizing: border-box }
@@ -108,16 +110,16 @@ nav { gap: clamp(24px, 3.2vw, 56px) }
 .actions { gap: 24px }
 .social, .city { gap: 6px }
 .social { justify-content: center; color: var(--berry); min-height: 44px }
-.city .icon { width: 19px; color: var(--berry) }
+.city .icon { width: 19px; color: var(--olive) }
 .btn {
   display: inline-flex; gap: 20px; justify-content: center; border-radius: 40px;
-  padding: 0 32px; min-height: 60px; background: var(--berry); color: #fffaf0;
+  padding: 0 32px; min-height: 60px; background: var(--emerald); color: #fffef9;
   font-size: 17px; line-height: 1.25; font-weight: 700;
 }
 .small { font-size: 15px; min-height: 48px; gap: 12px; padding-inline: 24px }
 .small .icon { width: 20px }
 nav a:hover, .link:hover { color: var(--berry); text-decoration: underline; text-underline-offset: 5px }
-.btn:hover, .round:hover { transform: translateY(-2px); background: var(--dark); color: white }
+.btn:hover, .round:hover { transform: translateY(-2px); background: #103f34; color: white }
 .social:hover { transform: scale(1.06) }
 #menu { display: none }
 
@@ -126,15 +128,15 @@ nav a:hover, .link:hover { color: var(--berry); text-decoration: underline; text
 .pattern::before {
   content: ""; position: absolute; inset: -75px;
   background: url(art/pattern.svg) 0 0 / 500px auto repeat;
-  opacity: .122; animation: drift 21s infinite alternate ease-in-out;
+  opacity: .135; animation: drift 21s infinite alternate ease-in-out;
 }
 @keyframes drift { from { transform: translate(-18px,-14px) rotate(-1deg) } to { transform: translate(32px,30px) rotate(1.2deg) } }
 .paused .pattern::before { animation-play-state: paused }
-#motion { position: absolute; bottom: 42px; right: 2%; width: 36px; height: 36px; border: 1px solid #bc737566; border-radius: 50%; display: grid; place-items: center; color: #a44a56 }
+#motion { position: absolute; bottom: 42px; right: 2%; width: 36px; height: 36px; border: 1px solid #72785370; border-radius: 50%; display: grid; place-items: center; color: var(--olive) }
 #motion .icon { width: 17px; stroke-width: 2.5 }
 .intro { display: grid; grid-template-columns: 44% 56%; align-items: center; padding: clamp(34px,3.2vw,56px) 0 clamp(65px,5vw,88px) }
 .copy { padding-left: 5%; z-index: 1 }
-.eyebrow { font-size: clamp(11px, .92vw, 14px); color: var(--berry); font-weight: 750; text-transform: uppercase; letter-spacing: .16em }
+.eyebrow { font-size: clamp(11px, .92vw, 14px); color: var(--olive); font-weight: 750; text-transform: uppercase; letter-spacing: .16em }
 h1, h2, h3, p { margin: 0 }
 h1, h2, h3 { font-family: Cormorant, Georgia, serif; color: var(--berry); font-weight: 600 }
 h1 { font-size: clamp(93px,10.45vw,154px); line-height: .81; letter-spacing: -.06em; margin: .14em 0 .3em -.025em }
@@ -143,24 +145,24 @@ h1 em { font-weight: 600; letter-spacing: -.06em }
 .copy p { font-size: clamp(16px,1.35vw,20px); line-height: 1.55; margin: 0 0 1.6em }
 .picture { position: relative; align-self: center }
 .cake { display: block; width: 94%; height: auto; margin: -2% 0 1% 6% }
-.note { position: absolute; top: 2%; left: -3%; font: 500 clamp(31px,3.15vw,50px)/1 Caveat,cursive; color: var(--berry); transform: rotate(-11deg) }
+.note { position: absolute; top: 2%; left: -3%; font: 500 clamp(31px,3.15vw,50px)/1 Caveat,cursive; color: var(--emerald); transform: rotate(-11deg) }
 .note svg { position: absolute; top: 115%; left: 35%; width: 68%; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(16deg) }
-.pink { position: relative; background: var(--pink); padding: 60px 0 90px; text-align: center }
-.pink::before { content: ""; position: absolute; left: 0; right: 0; top: -23px; height: 24px; background: radial-gradient(ellipse 35px 24px at 50% 100%, var(--pink) 97%, transparent 100%) 50% 0 / 68px 24px repeat-x }
-h2 { font-size: clamp(50px,5vw,76px); line-height: 1; letter-spacing: -.05em }
+.sage { position: relative; background: var(--sage); padding: 60px 0 90px; text-align: center }
+.sage::before { content: ""; position: absolute; left: 0; right: 0; top: -23px; height: 24px; background: radial-gradient(ellipse 35px 24px at 50% 100%, var(--sage) 97%, transparent 100%) 50% 0 / 68px 24px repeat-x }
+h2 { color: var(--emerald); font-size: clamp(50px,5vw,76px); line-height: 1; letter-spacing: -.05em }
 .rays { display: flex; align-items: center; justify-content: center; gap: .36em }
 .rays::before, .rays::after {
   content: ""; width: .48em; height: .6em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 42' fill='none' stroke='%23ae2036' stroke-width='3.7' stroke-linecap='round'%3E%3Cpath d='M31 12 20 3M23 23 4 19M25 33 12 39'/%3E%3C/svg%3E") center/contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 42' fill='none' stroke='%23767547' stroke-width='3.7' stroke-linecap='round'%3E%3Cpath d='M31 12 20 3M23 23 4 19M25 33 12 39'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 .rays::after { transform: scaleX(-1) }
-.caption { margin-top: 12px; color: #73454b; font-size: 14px }
+.caption { margin-top: 12px; color: #565a45; font-size: 14px }
 .gallery { margin-top: 38px; position: relative }
 .cards { display: grid; grid-auto-columns: calc((100% - 60px)/4); grid-auto-flow: column; gap: 20px; overflow: hidden; padding-block: 6px; touch-action: pan-y pinch-zoom }
 .card .badge { position: absolute; bottom: 10px; right: 10px; color: var(--dark); border-radius: 20px; background: var(--paper); padding: 3px 10px; font-size: 12px }
 .card { color: var(--dark); font-size: 18px; font-weight: 700; min-width: 0 }
 .card:focus-visible { outline-offset: -3px }
-.photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 45% 45% 16px 16px; background: #f2c5c6; margin-bottom: 16px }
+.photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 45% 45% 16px 16px; background: #dfe1cf; margin-bottom: 16px }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s }
 .card:hover img { transform: scale(1.045) }
 .card small { display: block; font-size: 14px; font-weight: 500 }
@@ -258,8 +260,8 @@ dialog .channels .btn { margin: 0 }
   .note { left: 0; top: -4%; font-size: clamp(22px,6.4vw,32px) }
   .pattern { mask-image: radial-gradient(ellipse 40% 42% at 50% 30%, #0001 10%, #000 100%) }
   .pattern::before { background-size: 350px auto }
-  .pink { padding: 36px 0 60px }
-  .pink::before { background-size: 46px 16px; background-image: radial-gradient(ellipse 24px 16px at 50% 100%, var(--pink) 96%, transparent 100%); height: 16px; top: -15px }
+  .sage { padding: 36px 0 60px }
+  .sage::before { background-size: 46px 16px; background-image: radial-gradient(ellipse 24px 16px at 50% 100%, var(--sage) 96%, transparent 100%); height: 16px; top: -15px }
   h2 { font-size: clamp(34px,9vw,50px) }
   .caption { font-size: 13px }
   .gallery { margin-top: 22px; padding-bottom: 56px }
