@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" stroke="#bb394c" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <g id="slice">
+  <path d="M1 22Q14 5 35 6L64 32 2 50ZM2 22L63 32M1 31L43 38M1 40L20 43M16 17q2-9 12-6 7 3 2 9Z"/>
+  <path d="M24 10q-5-7 0-8 9-2 5 9m-2-10q0-6 6-7"/>
+ </g>
+ <g id="cup">
+  <path d="M0 26q23 6 46-1l-6 24q-15 5-33 0Zm9 3 4 17m5-15 2 16m7-16-1 16m11-17-3 15M4 26q-8-7 3-10-4-7 6-9 6-2 6-9 14 2 13 8 9 2 8 9 10 5 3 10M6 17q9 3 24-2M14 9q7 1 11-2"/>
+ </g>
+ <g id="round">
+  <path d="M0 16c1-14 56-13 57-1v22c-2 14-56 12-57 1Zm0 0c0 11 57 12 57-1M1 20q4 17 11 7 8 18 17 1 9 19 18-2 7 8 10-7M25 14V2h6v12m-3-15q-6-4 0-12 6 8 0 12Z"/>
+ </g>
+ <path id="heart" d="M0 2C-15-16-24 0 1 17 26-5 10-14 0 2Z"/>
+ <path id="star" d="M0-12Q0 0-9 0 0 0 0 12 0 0 9 0 0 0 0-12Z"/>
+</defs>
+<use href="#slice" transform="translate(40 79) rotate(-23)"/>
+<use href="#cup" transform="translate(378 34) rotate(19)"/>
+<use href="#round" transform="translate(224 165) rotate(14)"/>
+<use href="#slice" transform="translate(499 184) rotate(16)"/>
+<use href="#cup" transform="translate(60 313) rotate(-17)"/>
+<use href="#round" transform="translate(370 339) rotate(-16)"/>
+<use href="#heart" transform="translate(199 39) rotate(-12) scale(.8)"/>
+<use href="#heart" transform="translate(526 347) rotate(24)"/>
+<use href="#heart" transform="translate(241 390) rotate(-28) scale(.7)"/>
+<use href="#star" transform="translate(132 195)"/>
+<use href="#star" transform="translate(369 238) scale(.9)"/>
+<use href="#star" transform="translate(555 67)"/>
+<use href="#star" transform="translate(158 288) scale(.7)"/>
+</svg>

@@ -1,0 +1,288 @@
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F,U+2000-206F,U+20AC;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-052F,U+20BD,U+2116;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F,U+2000-206F,U+20AC;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-052F,U+20BD,U+2116;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-024F,U+2000-206F,U+20AC;
+}
+@font-face {
+  font-family: Cormorant;
+  src: url("fonts/cormorant-garamond-cyrillic-wght-italic.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0400-052F,U+20BD,U+2116;
+}
+@font-face {
+  font-family: Lobster;
+  src: url("fonts/lobster-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F,U+2000-206F,U+20AC;
+}
+@font-face {
+  font-family: Lobster;
+  src: url("fonts/lobster-cyrillic-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-052F,U+20BD,U+2116;
+}
+@font-face {
+  font-family: Caveat;
+  src: url("fonts/caveat-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F,U+2000-206F,U+20AC;
+}
+@font-face {
+  font-family: Caveat;
+  src: url("fonts/caveat-cyrillic-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0400-052F,U+20BD,U+2116;
+}
+
+:root {
+  --berry: #ac1c38;
+  --dark: #8d142c;
+  --text: #48262a;
+  --paper: #fff9ef;
+  --pink: #fce1e2;
+  --edge: #e9c2c0;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--text); font: 500 16px/1.6 Manrope, sans-serif }
+a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
+button, input, select, textarea { font: inherit }
+button { cursor: pointer; background: none; padding: 0; border: 0 }
+button, a { transition: color .18s, background-color .18s, transform .2s }
+:focus-visible { outline: 3px solid #7e495f; outline-offset: 4px }
+[hidden], .icons { display: none !important }
+.wrap { width: min(86%, 1260px); margin-inline: auto }
+.icon { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.down { transform: rotate(90deg) }
+.diagonal { transform: rotate(-45deg) }
+header, footer, nav, .actions, .city, .social, .brand, .btn, .round, .pair { display: flex; align-items: center }
+header, footer { justify-content: space-between; padding-block: 25px; font-size: 15px; font-weight: 650; position: relative; z-index: 1 }
+.brand { font: 400 39px/1 Lobster, cursive; color: var(--berry); gap: 7px; letter-spacing: -.04em }
+.brand img { transform: rotate(-10deg) }
+nav { gap: clamp(24px, 3.2vw, 56px) }
+.actions { gap: 24px }
+.social, .city { gap: 6px }
+.social { justify-content: center; color: var(--berry); min-height: 44px }
+.city .icon { width: 19px; color: var(--berry) }
+.btn {
+  display: inline-flex; gap: 20px; justify-content: center; border-radius: 40px;
+  padding: 0 32px; min-height: 60px; background: var(--berry); color: #fffaf0;
+  font-size: 17px; line-height: 1.25; font-weight: 700;
+}
+.small { font-size: 15px; min-height: 48px; gap: 12px; padding-inline: 24px }
+.small .icon { width: 20px }
+nav a:hover, .link:hover { color: var(--berry); text-decoration: underline; text-underline-offset: 5px }
+.btn:hover, .round:hover { transform: translateY(-2px); background: var(--dark); color: white }
+.social:hover { transform: scale(1.06) }
+#menu { display: none }
+
+.hero { position: relative; isolation: isolate; overflow: hidden }
+.pattern { position: absolute; inset: 0; z-index: -1; mask-image: radial-gradient(ellipse 32% 64% at 25% 48%, #0001 20%, #000 92%),linear-gradient(transparent, black 16%); mask-composite: intersect }
+.pattern::before {
+  content: ""; position: absolute; inset: -75px;
+  background: url(art/pattern.svg) 0 0 / 500px auto repeat;
+  opacity: .122; animation: drift 21s infinite alternate ease-in-out;
+}
+@keyframes drift { from { transform: translate(-18px,-14px) rotate(-1deg) } to { transform: translate(32px,30px) rotate(1.2deg) } }
+.paused .pattern::before { animation-play-state: paused }
+#motion { position: absolute; bottom: 42px; right: 2%; width: 36px; height: 36px; border: 1px solid #bc737566; border-radius: 50%; display: grid; place-items: center; color: #a44a56 }
+#motion .icon { width: 17px; stroke-width: 2.5 }
+.intro { display: grid; grid-template-columns: 44% 56%; align-items: center; padding: clamp(34px,3.2vw,56px) 0 clamp(65px,5vw,88px) }
+.copy { padding-left: 5%; z-index: 1 }
+.eyebrow { font-size: clamp(11px, .92vw, 14px); color: var(--berry); font-weight: 750; text-transform: uppercase; letter-spacing: .16em }
+h1, h2, h3, p { margin: 0 }
+h1, h2, h3 { font-family: Cormorant, Georgia, serif; color: var(--berry); font-weight: 600 }
+h1 { font-size: clamp(93px,10.45vw,154px); line-height: .81; letter-spacing: -.06em; margin: .14em 0 .3em -.025em }
+h1 em { font-weight: 600; letter-spacing: -.06em }
+.heart { position: absolute; width: .41em; overflow: visible; margin: .03em 0 0 .14em; fill: none; stroke: var(--berry); stroke-width: 4.4; stroke-linejoin: round; stroke-linecap: round; transform: rotate(11deg) }
+.copy p { font-size: clamp(16px,1.35vw,20px); line-height: 1.55; margin: 0 0 1.6em }
+.picture { position: relative; align-self: center }
+.cake { display: block; width: 105%; height: auto; margin: 0 0 -4% -1% }
+.note { position: absolute; top: 2%; left: -3%; font: 500 clamp(31px,3.15vw,50px)/1 Caveat,cursive; color: var(--berry); transform: rotate(-11deg) }
+.note svg { position: absolute; top: 115%; left: 35%; width: 68%; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(16deg) }
+.pink { position: relative; background: var(--pink); padding: 60px 0 90px; text-align: center }
+.pink::before { content: ""; position: absolute; left: 0; right: 0; top: -23px; height: 24px; background: radial-gradient(ellipse 35px 24px at 50% 100%, var(--pink) 97%, transparent 100%) 50% 0 / 68px 24px repeat-x }
+h2 { font-size: clamp(50px,5vw,76px); line-height: 1; letter-spacing: -.05em }
+.rays { display: flex; align-items: center; justify-content: center; gap: .36em }
+.rays::before, .rays::after {
+  content: ""; width: .48em; height: .6em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 42' fill='none' stroke='%23ae2036' stroke-width='3.7' stroke-linecap='round'%3E%3Cpath d='M31 12 20 3M23 23 4 19M25 33 12 39'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.rays::after { transform: scaleX(-1) }
+.caption { margin-top: 12px; color: #73454b; font-size: 14px }
+.gallery { margin-top: 38px; position: relative }
+.cards { display: grid; grid-auto-columns: calc((100% - 60px)/4); grid-auto-flow: column; gap: 20px; overflow: hidden; padding-block: 6px; touch-action: pan-y pinch-zoom }
+.card { color: var(--dark); font-size: 18px; font-weight: 700; min-width: 0 }
+.card:focus-visible { outline-offset: -3px }
+.photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 45% 45% 16px 16px; background: #f2c5c6; margin-bottom: 16px }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s }
+.card:hover img { transform: scale(1.045) }
+.card small { display: block; font-size: 14px; font-weight: 500 }
+.round { background: var(--paper); color: var(--berry); justify-content: center; border-radius: 50%; width: 46px; height: 46px }
+.gallery .round { position: absolute; top: calc(50% - 46px) }
+.previous { left: -58px }
+.previous svg { transform: rotate(180deg) }
+.next { right: -58px }
+.split { display: grid; grid-template-columns: 42% 1fr; gap: 5%; padding: 110px 0 138px }
+.split p { max-width: 340px; margin-top: 18px }
+details { border-bottom: 1px solid var(--edge); padding: 16px 0 }
+details:first-child { border-top: 1px solid var(--edge) }
+summary { cursor: pointer; display: flex; justify-content: space-between; font-size: 22px; color: var(--dark); font-weight: 650; align-items: center }
+summary::-webkit-details-marker { display:none }
+summary::after { content: "+"; font-size: 30px; font-weight: 400 }
+details[open] summary::after { content: "−" }
+details .link { margin: 14px 0 8px }
+.link { font-weight: 700; color: var(--berry); text-decoration: underline; text-underline-offset: 4px }
+ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6%; margin: 55px 0 44px; padding: 0; list-style: none; counter-reset: step }
+li::before { counter-increment: step; content: counter(step); color: var(--berry); font: 500 32px/46px Caveat,cursive; display: inline-block; border: 1.6px solid; border-radius: 53% 46% 50% 45%; width: 48px; transform: rotate(-9deg); margin-bottom: 16px }
+h3 { font-size: clamp(32px,2.7vw,42px); letter-spacing: -.04em; line-height: 1.1; margin-bottom: 12px }
+footer { padding-block: 36px }
+body:has(dialog[open]) { overflow: hidden }
+dialog { border: 0; padding: 44px 32px 32px; width: min(460px,94%); max-height: 93dvh; border-radius: 24px; text-align: center; color: inherit; background: var(--paper) }
+dialog::backdrop { background: #41172580 }
+.close { position: absolute; z-index: 1; top: 8px; right: 8px; width: 38px; height: 38px }
+#detail { padding-top: 32px }
+#detail .photo { border-radius: 15px; aspect-ratio: auto; background: transparent }
+#detail .photo img { height: auto; max-height: 54dvh; object-fit: contain }
+#detail .caption { margin-top: 0 }
+dialog .btn { font-size: 16px; min-height: 52px; width: 100%; margin-top: 20px }
+label { text-align: left; display: block; font-size: 14px; font-weight: 700; margin-top: 12px; flex: 1; min-width: 0 }
+input, select, textarea { display: block; border: 1px solid var(--edge); font-size: 16px; font-weight: 500; width: 100%; padding: 10px; color: inherit; background: white; border-radius: 10px; margin-top: 4px; min-height: 46px }
+textarea { resize: vertical }
+.pair { gap: 12px }
+.pair label:first-child { flex: 1.6 }
+#hint, #status { font-size: 14px; margin-top: 12px }
+#back { margin-top: 12px }
+
+@media (max-width: 1040px) {
+  .wrap { width: 90% }
+  .actions { gap: 15px }
+  header .city { display: none }
+  .copy { padding-left: 0 }
+  .cards { grid-auto-columns: calc((100% - 40px)/3) }
+  .previous { left: -20px }
+  .next { right: -20px }
+  .note { top: -5% }
+}
+@media (max-width: 820px) {
+  .brand { font-size: 32px; gap: 4px }
+  .brand img { width: 38px }
+  header { padding-block: 14px }
+  .small { min-height: 42px; font-size: 14px; padding: 0 18px }
+  #menu { display: grid; gap: 6px; align-content: center; height: 44px; width: 30px; color: var(--berry) }
+  #menu span { width: 26px; height: 2px; background: currentColor }
+  #menu[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg) }
+  #menu[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg) }
+  nav { display: none; position: absolute; top: 100%; left: -5.56%; width: 111.12%; background: var(--paper); padding: 10px 5% 22px; box-shadow: 0 18px 20px #64101e10 }
+  nav.open { display: block }
+  nav a { display: block; padding: 12px; border-top: 1px solid var(--edge) }
+  .wide { display: none }
+  .copy p { max-width: 320px }
+  h1 { font-size: 11.6vw }
+  .heart { width: .36em }
+  .note { left: 0; top: -10% }
+  .split { gap: 6%; padding: 78px 0 98px }
+  summary { font-size: 18px }
+  ol { gap: 3%; font-size: 15px }
+  .card { font-size: 16px }
+}
+@media (max-width: 680px) {
+  .intro { display: flex; flex-direction: column; padding: 34px 0 43px }
+  .copy { text-align: center }
+  h1 { font-size: clamp(82px,21.5vw,111px); margin: .17em 0 .31em }
+  h1 em { position: relative; left: .03em }
+  .heart { margin: .05em 0 0 .08em; width: .36em }
+  .copy p { margin: 0 auto 21px; font-size: 15px; width: min(96%,320px); text-wrap: balance }
+  .btn:not(.small) { font-size: 16px; min-height: 52px; padding-inline: 24px; gap: 14px }
+  .picture { width: min(100%,440px); margin-top: 24px }
+  .cake { width: 110%; margin: 0 -5% }
+  .note { left: 0; top: -4%; font-size: clamp(22px,6.4vw,32px) }
+  .pattern { mask-image: radial-gradient(ellipse 40% 42% at 50% 30%, #0001 10%, #000 100%) }
+  .pattern::before { background-size: 350px auto }
+  .pink { padding: 36px 0 60px }
+  .pink::before { background-size: 46px 16px; background-image: radial-gradient(ellipse 24px 16px at 50% 100%, var(--pink) 96%, transparent 100%); height: 16px; top: -15px }
+  h2 { font-size: clamp(34px,9vw,50px) }
+  .caption { font-size: 13px }
+  .gallery { margin-top: 22px; padding-bottom: 56px }
+  .cards { grid-auto-columns: calc((100% - 12px)/2); gap: 12px }
+  .card { font-size: 14px; align-self: start }
+  .gallery .round { top: auto; bottom: 0; width: 42px; height: 42px }
+  .previous { left: calc(50% - 50px) }
+  .next { right: calc(50% - 50px) }
+  .split, ol { display: block }
+  .split { padding: 54px 0 80px }
+  .split p { margin-top: 12px }
+  #options { margin-top: 28px }
+  details { padding-block: 12px }
+  ol { margin: 20px auto 30px; max-width: 350px }
+  li { margin-top: 28px }
+  li::before { margin-bottom: 8px }
+  footer { flex-wrap: wrap; gap: 8px; font-size: 14px }
+  footer .brand { font-size: 28px }
+  footer .brand img { width: 31px }
+  dialog { padding-inline: 20px }
+}
+@media (max-width: 520px) {
+  header .small { display: none }
+  header .city { display: flex; font-size: 13px; gap: 3px }
+  .actions { gap: 14px }
+  .brand { font-size: 29px }
+  .brand img { width: 33px }
+  #motion { width: 32px; height: 32px; right: 4%; bottom: 30px }
+}
+@media (max-width: 370px) {
+  .city { display: none !important }
+  h1 { font-size: 23vw }
+  .note { left: -2% }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .pattern::before { animation: none }
+  #motion { display: none }
+  * { transition: none !important }
+}

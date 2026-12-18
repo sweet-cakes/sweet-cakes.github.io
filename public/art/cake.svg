@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600">
+<defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M1 0v6" stroke="#ae2238" stroke-width="1"/></pattern>
+  <filter id="pen" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".066" numOctaves="3" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <g id="cherry">
+    <path d="M0 -13Q-5-51 26-75" stroke-width="3.4" fill="none"/>
+    <path d="m23-74 5-4 2 4-6 3Z"/>
+    <path fill="#c6263e" d="M-1-15C-28-28-38 16-6 24 22 31 37-17 10-17Q3-17-1-15Z"/>
+    <path d="M-13 17Q18 23 19-9 30 9 10 20-6 28-13 17" fill="#94112d" stroke="none"/>
+    <path d="M-15-1Q-14-7-10-8" stroke="#fff9eb" stroke-width="5" fill="none"/>
+    <path d="M-8-13q7 6 14 0" fill="none"/>
+  </g>
+  <g id="puff" fill="#fff9e9" stroke-width="2.25">
+    <path d="M-26 4Q-14 3-10-8q6-14 17-11 5-3 10 2 9-1 9 7 11 8 0 17 1 11-14 12-9 5-21-5Z"/>
+    <path d="M-18 6Q-2 2 2-8T15-17M-9 8C9 9 9-12 24-11M-2 12Q8 14 15 4T28-4M7 16Q17 15 25 6M-14 3L-2-9" fill="none" stroke-width="1.6"/>
+  </g>
+  <g id="cream" fill="#fff9ea">
+    <path d="M-35 3q-6-11 5-20-2-8 9-12 3-9 20-15 14 1 21 15 10 1 11 14Q46 1 30 8 29 18 7 15c-6 7-24 0-25-3q-16 0-17-9Z"/>
+    <path d="M-30-14q21-2 22-24M-33 3C-7-4-1-14 0-34M-18 11Q12 4 9-28M6 14Q28 2 20-27M30 7q4-11 0-19" fill="none" stroke-width="2"/>
+  </g>
+  <path id="spark" d="M0-24Q1-2 16 0 1 1 0 24-1 1-16 0-2-2 0-24Z" fill="#b41d36" stroke-width="1.5"/>
+  <g id="bow" fill="#f697a6">
+    <path d="M0 0C-22 60-13 73-43 97L-32 99-26 110Q-3 88 4 2ZM5 0C35 41 7 80 38 116L39 101 52 102C21 67 46 32 5 0Z"/>
+    <path d="M-1 1Q-52-54-56-15C-58 17-36 11-1 1Q59-49 61-9 68 19 0 2Z"/>
+    <path d="M-46 6Q-42-9-6 1M9 2Q48-7 54 7M-31-10l20 8M35-9 15 0" fill="none" stroke-width="1.8"/>
+    <rect x="-7" y="-6" width="16" height="15" rx="5"/>
+  </g>
+</defs>
+<g stroke="#a51a33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#pen)">
+  <use href="#spark" transform="translate(90 256) scale(.8)"/>
+  <use href="#spark" transform="translate(59 284) scale(.42)"/>
+  <use href="#spark" transform="translate(603 118) scale(1.05)"/>
+  <use href="#spark" transform="translate(640 147) scale(.5)"/>
+  <use href="#spark" transform="translate(617 500) scale(.7)"/>
+  <path fill="url(#hatch)" stroke="none" d="M93 415Q69 501 314 532C552 556 691 464 664 425q-15-37-155-51Z"/>
+  <path fill="#fcc5c8" d="M65 395c6 89 167 133 313 129 139-3 276-47 277-130Z"/>
+  <ellipse cx="360" cy="391" rx="297" ry="125" fill="#fff7e6" stroke-width="4"/>
+  <ellipse cx="359" cy="389" rx="284" ry="116" stroke-width="2"/>
+  <ellipse cx="359" cy="385" rx="260" ry="105" fill="#ffd7d9" stroke-width="2"/>
+  <path d="M111 408Q201 527 526 461 392 506 211 467Q132 447 111 408" fill="url(#hatch)" stroke="none"/>
+  <path d="M149 201V372C149 498 569 498 569 372V201Z" fill="#ffdbdb" stroke-width="4"/>
+  <path d="M152 221Q194 295 312 278C270 354 332 430 405 463 233 468 145 417 150 377Z" fill="#ffe5df" stroke="none"/>
+  <path d="M154 351Q258 498 545 401 570 397 568 361L568 225 538 248Q543 352 489 404C364 466 197 390 154 351" fill="url(#hatch)" opacity=".48" stroke="none"/>
+  <path d="M154 289q31 76 80 53 89 145 232 5 76 17 99-53M152 302Q181 380 232 355 330 504 471 359 546 373 566 309" stroke-width="2"/>
+  <use href="#puff" transform="translate(572 378) rotate(92) scale(0.91)"/>
+<use href="#puff" transform="translate(567 394) rotate(117) scale(0.91)"/>
+<use href="#puff" transform="translate(555 411) rotate(136) scale(0.91)"/>
+<use href="#puff" transform="translate(535 426) rotate(149) scale(0.91)"/>
+<use href="#puff" transform="translate(508 439) rotate(158) scale(0.91)"/>
+<use href="#puff" transform="translate(476 449) rotate(165) scale(0.91)"/>
+<use href="#puff" transform="translate(440 457) rotate(170) scale(0.91)"/>
+<use href="#puff" transform="translate(400 462) rotate(175) scale(0.91)"/>
+<use href="#puff" transform="translate(359 464) rotate(180) scale(0.91)"/>
+<use href="#puff" transform="translate(318 462) rotate(-175) scale(0.91)"/>
+<use href="#puff" transform="translate(278 457) rotate(-170) scale(0.91)"/>
+<use href="#puff" transform="translate(242 449) rotate(-165) scale(0.91)"/>
+<use href="#puff" transform="translate(210 439) rotate(-158) scale(0.91)"/>
+<use href="#puff" transform="translate(183 426) rotate(-149) scale(0.91)"/>
+<use href="#puff" transform="translate(163 411) rotate(-136) scale(0.91)"/>
+<use href="#puff" transform="translate(151 394) rotate(-117) scale(0.91)"/>
+<use href="#puff" transform="translate(146 378) rotate(-92) scale(0.91)"/>
+  <path d="M149 221Q168 345 231 307C264 435 422 432 475 310Q550 347 570 215L569 199 150 200Z" fill="#fff8e9"/>
+  <path d="M155 225Q180 337 232 295C282 423 420 410 473 297Q549 329 565 220M165 233Q186 325 234 285C288 402 413 392 472 287Q539 322 560 220M185 254Q202 296 234 277C294 382 407 382 472 278Q520 302 551 245" stroke-width="2.4"/>
+  <path d="M269 333C312 395 409 380 442 330" stroke-width="5" stroke-dasharray="1 9"/>
+  <ellipse cx="359" cy="200" rx="211" ry="91" fill="#fff9ec"/>
+  <use href="#puff" transform="translate(149 196) rotate(-83) scale(1)"/>
+<use href="#puff" transform="translate(156 178) rotate(-59) scale(1)"/>
+<use href="#puff" transform="translate(171 161) rotate(-41) scale(1)"/>
+<use href="#puff" transform="translate(193 146) rotate(-29) scale(1)"/>
+<use href="#puff" transform="translate(222 133) rotate(-20) scale(1)"/>
+<use href="#puff" transform="translate(257 122) rotate(-13) scale(1)"/>
+<use href="#puff" transform="translate(296 115) rotate(-8) scale(1)"/>
+<use href="#puff" transform="translate(338 111) rotate(-2) scale(1)"/>
+<use href="#puff" transform="translate(380 111) rotate(2) scale(1)"/>
+<use href="#puff" transform="translate(422 115) rotate(8) scale(1)"/>
+<use href="#puff" transform="translate(461 122) rotate(13) scale(1)"/>
+<use href="#puff" transform="translate(496 133) rotate(20) scale(1)"/>
+<use href="#puff" transform="translate(525 146) rotate(29) scale(1)"/>
+<use href="#puff" transform="translate(547 161) rotate(41) scale(1)"/>
+<use href="#puff" transform="translate(562 178) rotate(59) scale(1)"/>
+<use href="#puff" transform="translate(569 196) rotate(83) scale(1)"/>
+  <path d="M192 204C218 118 532 110 526 204M200 225Q214 244 242 245" stroke-width="1.5"/>
+  <g transform="translate(303 128)"><use href="#cream"/><use href="#cherry" transform="translate(0 -38) rotate(-6) scale(.8)"/></g>
+  <g transform="translate(436 132)"><use href="#cream"/><use href="#cherry" transform="translate(0 -38) rotate(12) scale(.8)"/></g>
+  <g transform="translate(193 175)"><use href="#cream"/><use href="#cherry" transform="translate(0 -36) rotate(-54) scale(.88)"/></g>
+  <g transform="translate(531 180)"><use href="#cream"/><use href="#cherry" transform="translate(0 -35) rotate(2) scale(.87)"/></g>
+  <path d="M347 207Q296 173 321 169 339 165 350 187 371 150 385 169 393 187 347 207Z" fill="#c6263e" stroke-width="2"/>
+  <use href="#puff" transform="translate(570 207) rotate(92) scale(1)"/>
+<use href="#puff" transform="translate(565 224) rotate(117) scale(1)"/>
+<use href="#puff" transform="translate(553 240) rotate(136) scale(1)"/>
+<use href="#puff" transform="translate(533 255) rotate(148) scale(1)"/>
+<use href="#puff" transform="translate(507 268) rotate(157) scale(1)"/>
+<use href="#puff" transform="translate(475 279) rotate(164) scale(1)"/>
+<use href="#puff" transform="translate(439 287) rotate(170) scale(1)"/>
+<use href="#puff" transform="translate(400 292) rotate(175) scale(1)"/>
+<use href="#puff" transform="translate(359 294) rotate(180) scale(1)"/>
+<use href="#puff" transform="translate(318 292) rotate(-175) scale(1)"/>
+<use href="#puff" transform="translate(279 287) rotate(-170) scale(1)"/>
+<use href="#puff" transform="translate(243 279) rotate(-164) scale(1)"/>
+<use href="#puff" transform="translate(211 268) rotate(-157) scale(1)"/>
+<use href="#puff" transform="translate(185 255) rotate(-148) scale(1)"/>
+<use href="#puff" transform="translate(165 240) rotate(-136) scale(1)"/>
+<use href="#puff" transform="translate(153 224) rotate(-117) scale(1)"/>
+<use href="#puff" transform="translate(148 207) rotate(-92) scale(1)"/>
+  <g transform="translate(237 235)"><use href="#cream"/><use href="#cherry" transform="translate(0 -39) rotate(-33) scale(.93)"/></g>
+  <g transform="translate(484 234)"><use href="#cream"/><use href="#cherry" transform="translate(0 -36) rotate(21) scale(.94)"/></g>
+  <g transform="translate(359 263)"><use href="#cream"/><use href="#cherry" transform="translate(0 -33) rotate(31) scale(.92)"/></g>
+  <use href="#bow" transform="translate(233 303) rotate(15) scale(.85 .92)"/>
+  <use href="#bow" transform="translate(475 306) rotate(-13) scale(.88 .94)"/>
+  <path d="M338 416q-16-18-22-9-6 8 20 24 30-19 20-25-9-7-18 10ZM184 373q-18-23-8 4l10 12q14-18 5-22ZM530 373q-8-17-11 0l8 13q18-20 11-22Z" fill="#c6263e" stroke-width="2"/>
+  <g transform="translate(116 513) rotate(-9)">
+    <ellipse cx="16" cy="18" rx="61" ry="9" stroke="none" fill="url(#hatch)"/>
+    <use href="#cherry" transform="rotate(-1) scale(1.13)"/>
+    <use href="#cherry" transform="translate(49 10) rotate(-33) scale(1.19)"/>
+    <path d="M30-86q-51-7-76 25 52 9 76-25Z" fill="#aa1931"/>
+    <path d="M26-85Q-11-72-32-66" stroke="#fff8e8" stroke-width="1.8"/>
+  </g>
+</g>
+</svg>
