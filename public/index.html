@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff9ef">
-  <meta name="description" content="Домашние торты на заказ. Выберите оформление и начинку и составьте заявку на свой праздник.">
-  <title>Крошка — домашние торты на заказ</title>
-  <link rel="icon" href="art/cherries.svg">
+  <meta name="description" content="Нужен тортик — небольшие домашние торты на день рождения, в подарок или просто к чаю.">
+  <title>Нужен тортик — домашние торты на заказ</title>
+  <link rel="icon" href="art/slice.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="content.js"></script>
   <script defer src="main.js"></script>
@@ -19,7 +19,7 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
   </svg>
   <header class="wrap">
-    <a class="brand" href="#top"><img src="art/cherries.svg" alt="" width="47" height="44"><span data-name>Крошка</span></a>
+    <a class="brand" href="#top"><img src="art/slice.svg" alt="" width="47" height="44"><span data-name>Нужен тортик</span></a>
     <nav id="nav" aria-label="Меню">
       <a href="#ideas">Торты</a>
       <a href="#flavors">Начинки</a>
@@ -28,7 +28,7 @@
     <div class="actions">
       <span class="city"><svg class="icon"><use href="#pin"/></svg><span data-city></span></span>
       <a class="social" href="#instagram" aria-label="Instagram"><svg class="icon"><use href="#ig"/></svg></a>
-      <button class="btn small" data-order>Заказать торт<svg class="icon diagonal"><use href="#arrow"/></svg></button>
+      <button class="btn small" data-order>Написать<svg class="icon diagonal"><use href="#arrow"/></svg></button>
       <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>
     </div>
   </header>
@@ -73,16 +73,17 @@
       <div class="wrap">
         <h2 class="rays">Как заказать</h2>
         <ol>
-          <li><h3>Соберите заявку</h3>Выберите оформление и начинку. Укажите дату и число гостей.</li>
-          <li><h3>Напишите мне</h3>Скопируйте текст и пришлите его в личные сообщения. Можно добавить своё фото для примера.</li>
-          <li><h3>Уточним детали</h3>Я проверю дату, помогу с размером и назову цену. Затем подтвердим заказ в переписке.</li>
+          <li><h3>Выберите тортик</h3>Посмотрите идеи и начинки. Если хочется чего-то своего, пришлите фото для примера.</li>
+          <li><h3>Напишите мне</h3>На какую дату нужен тортик и сколько будет гостей? Этого хватит, чтобы начать.</li>
+          <li><h3>Обсудим детали</h3>Я проверю дату, помогу с размером и назову цену. Заказ подтвердим в переписке.</li>
         </ol>
-        <button class="btn" data-order>Составить заявку<svg class="icon diagonal"><use href="#arrow"/></svg></button>
+        <p data-notice hidden></p>
+        <div class="channels"></div>
       </div>
     </section>
   </main>
   <footer class="wrap">
-    <a class="brand" href="#top"><img src="art/cherries.svg" alt="" width="40" height="40"><span data-name></span></a>
+    <a class="brand" href="#top"><img src="art/slice.svg" alt="" width="40" height="40"><span data-name></span></a>
     <span class="city"><svg class="icon"><use href="#pin"/></svg><span data-city></span></span>
     <a class="social" href="#instagram"><svg class="icon"><use href="#ig"/></svg> Instagram</a>
   </footer>
@@ -90,36 +91,34 @@
     <button class="round close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
     <div id="photo"></div>
     <h3 id="design"></h3>
+    <p id="description" hidden></p>
     <p class="caption" id="demo-label">Пример создан ИИ</p>
     <button class="btn" id="like">Хочу похожий<svg class="icon diagonal"><use href="#arrow"/></svg></button>
   </dialog>
   <dialog id="request" aria-labelledby="request-title">
     <button class="round close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
-    <h3 id="request-title">Заявка на тортик</h3>
-    <form id="form">
-      <label>Оформление<select id="type"><option value="">Обсудим вместе</option></select></label>
-      <label>Начинка<select id="flavor"><option value="">Пока не знаю</option></select></label>
-      <div class="pair">
-        <label>Дата<input type="date" id="date" required></label>
-        <label>Гостей<input type="number" id="guests" min="1" max="9999" placeholder="8" required></label>
-      </div>
-      <label>Пожелания<textarea id="extra" rows="3" placeholder="Повод, надпись или пожелания по составу"></textarea></label>
-      <button class="btn">Подготовить текст<svg class="icon"><use href="#arrow"/></svg></button>
-    </form>
-    <div id="result" hidden>
-      <textarea id="message" rows="9" aria-label="Текст заявки" readonly></textarea>
-      <p id="hint"></p>
-      <button class="btn" id="copy">Скопировать текст</button>
-      <p id="status" role="status"></p>
-      <a class="social" id="direct" hidden><svg class="icon"><use href="#ig"/></svg> Открыть Instagram</a>
-      <button class="link" id="back">Изменить заявку</button>
-    </div>
-  </dialog>
-  <dialog id="instagram" aria-labelledby="social-title">
-    <button class="round close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
-    <h3 id="social-title">Instagram</h3>
-    <p>Ссылка на профиль появится позже. Пока можно составить заявку и сохранить её текст.</p>
-    <button class="btn" data-order>Составить заявку</button>
+    <h3 id="request-title">Давайте обсудим</h3>
+    <p id="selection" hidden></p>
+    <p id="contact-tip">В сообщении укажите дату и число гостей. Я помогу с выбором начинки и размера.</p>
+    <p data-notice hidden></p>
+    <div class="channels"></div>
+    <details id="draft">
+      <summary>Подготовить сообщение</summary>
+      <form id="form">
+        <label>Оформление<select id="type"><option value="">Обсудим вместе</option></select></label>
+        <label>Начинка<select id="flavor"><option value="">Пока не знаю</option></select></label>
+        <div class="pair">
+          <label>Дата<input type="date" id="date"></label>
+          <label>Гостей<input type="number" id="guests" min="1" max="9999" placeholder="8"></label>
+        </div>
+        <label>Пожелания<textarea id="extra" rows="2" placeholder="Повод или надпись на торте" maxlength="400"></textarea></label>
+        <button class="btn" type="submit">Скопировать текст</button>
+        <a id="share" class="link" hidden target="_blank" rel="noopener noreferrer">Поделиться через MAX</a>
+        <p id="share-hint" hidden>В MAX выберите чат вручную. Сообщение не отправится автоматически.</p>
+        <textarea id="message" rows="6" aria-label="Текст сообщения" readonly hidden></textarea>
+        <p id="status" role="status"></p>
+      </form>
+    </details>
   </dialog>
 </body>
 </html>

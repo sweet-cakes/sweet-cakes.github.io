@@ -102,8 +102,8 @@ button, a { transition: color .18s, background-color .18s, transform .2s }
 .diagonal { transform: rotate(-45deg) }
 header, footer, nav, .actions, .city, .social, .brand, .btn, .round, .pair { display: flex; align-items: center }
 header, footer { justify-content: space-between; padding-block: 25px; font-size: 15px; font-weight: 650; position: relative; z-index: 1 }
-.brand { font: 400 39px/1 Lobster, cursive; color: var(--berry); gap: 7px; letter-spacing: -.04em }
-.brand img { transform: rotate(-10deg) }
+.brand { font: 400 clamp(29px, 2.45vw, 37px)/1 Lobster, cursive; color: var(--berry); gap: 7px; letter-spacing: -.04em }
+.brand img { transform: rotate(-6deg) }
 nav { gap: clamp(24px, 3.2vw, 56px) }
 .actions { gap: 24px }
 .social, .city { gap: 6px }
@@ -157,6 +157,7 @@ h2 { font-size: clamp(50px,5vw,76px); line-height: 1; letter-spacing: -.05em }
 .caption { margin-top: 12px; color: #73454b; font-size: 14px }
 .gallery { margin-top: 38px; position: relative }
 .cards { display: grid; grid-auto-columns: calc((100% - 60px)/4); grid-auto-flow: column; gap: 20px; overflow: hidden; padding-block: 6px; touch-action: pan-y pinch-zoom }
+.card .badge { position: absolute; bottom: 10px; right: 10px; color: var(--dark); border-radius: 20px; background: var(--paper); padding: 3px 10px; font-size: 12px }
 .card { color: var(--dark); font-size: 18px; font-weight: 700; min-width: 0 }
 .card:focus-visible { outline-offset: -3px }
 .photo { display: block; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 45% 45% 16px 16px; background: #f2c5c6; margin-bottom: 16px }
@@ -196,8 +197,21 @@ input, select, textarea { display: block; border: 1px solid var(--edge); font-si
 textarea { resize: vertical }
 .pair { gap: 12px }
 .pair label:first-child { flex: 1.6 }
-#hint, #status { font-size: 14px; margin-top: 12px }
-#back { margin-top: 12px }
+#options .photo { width: min(100%, 300px); border-radius: 18px; margin-top: 16px }
+#request-title { font-size: 34px }
+#draft { margin-top: 24px; border-top: 1px solid var(--edge); border-bottom: none; padding-bottom: 0 }
+#draft summary { font-size: 16px }
+#selection { font-weight: 750; margin-bottom: 10px }
+#share { display: block; margin-top: 16px }
+.channels { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap }
+.channels:empty { display: none }
+dialog .channels { gap: 10px; margin-top: 20px }
+dialog .channels .btn { margin: 0 }
+.channels .btn + .btn { color: var(--berry); border: 1px solid; background: transparent }
+.channels .btn + .btn:hover { color: white; background: var(--berry) }
+[data-notice] { margin: 14px auto; font-weight: 700 }
+#share-hint, #status { font-size: 14px; margin-top: 12px }
+
 
 @media (max-width: 1040px) {
   .wrap { width: 90% }
@@ -263,17 +277,22 @@ textarea { resize: vertical }
   li { margin-top: 28px }
   li::before { margin-bottom: 8px }
   footer { flex-wrap: wrap; gap: 8px; font-size: 14px }
-  footer .brand { font-size: 28px }
+  footer .brand { font-size: 23px }
   footer .brand img { width: 31px }
   dialog { padding-inline: 20px }
 }
 @media (max-width: 520px) {
   header .small { display: none }
-  header .city { display: flex; font-size: 13px; gap: 3px }
-  .actions { gap: 14px }
-  .brand { font-size: 29px }
+  header .city { display: flex; font-size: 12px; gap: 2px }
+  .actions { gap: 10px }
+  .brand { font-size: 23px }
   .brand img { width: 33px }
   #motion { width: 32px; height: 32px; right: 4%; bottom: 30px }
+}
+@media (max-width: 413px) {
+  footer .city { display: none }
+  header .brand { font-size: 21px }
+  header .brand img { width: 30px }
 }
 @media (max-width: 370px) {
   .city { display: none !important }

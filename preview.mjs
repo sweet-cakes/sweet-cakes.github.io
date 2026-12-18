@@ -1,4 +1,5 @@
-// Создаёт автономную копию для показа. Для сайта достаточно папки public.
+// Создаёт автономную копию для показа.
+import './build.mjs';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { extname } from 'node:path';
 
@@ -14,9 +15,11 @@ function embed(source) {
 }
 const licenses = readdirSync(new URL('./public/fonts/', import.meta.url))
   .filter(name => name.endsWith('LICENSE.txt')).map(name => text('fonts/' + name)).join('\n');
-const code = embed(text('content.js').replace(/^\s*\/\/.*$/gm, '')) + '\n' + text('main.js');
+const code = text('content.js').replace(/"photo":"(photos\/[^"]+)"/g, (_, file) =>
+  '"photo":"data:' + types[extname(file).toLowerCase()] + ';base64,' + read(file).toString('base64') + '"'
+) + '\n' + text('main.js');
 const html = embed(text('index.html'))
   .replace('<link rel="stylesheet" href="style.css">', () => '<style>' + embed(text('style.css')) + '</style>')
   .replace(/<script defer.*?<\/script>/g, '')
   .replace('</body>', () => '<script>\n' + code.replace(/<\/script/gi, '<\\/script') + '\n</script>\n</body>');
-writeFileSync(new URL('./kroshka.html', import.meta.url), html + '\n<!--\n' + licenses + '\n-->\n');
+writeFileSync(new URL('./nuzhen-tortik.html', import.meta.url), html + '\n<!--\n' + licenses + '\n-->\n');

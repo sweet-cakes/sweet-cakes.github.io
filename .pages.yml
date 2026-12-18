@@ -1,0 +1,77 @@
+media:
+  input: public/photos
+  output: /photos
+  extensions: [jpg, jpeg, png, webp, avif]
+
+content:
+  - name: cakes
+    label: Торты
+    type: file
+    path: content/cakes.json
+    list: true
+    fields:
+      - name: name
+        label: Название торта
+        type: string
+        required: true
+      - name: photo
+        label: Фотография
+        type: image
+        required: true
+        description: Лучше выбрать фото, где торт в центре.
+      - name: price
+        label: Цена
+        type: string
+        description: Например, «от 1 800 ₽» или «2 000 ₽ за кг». Можно оставить пустым.
+      - name: detail
+        label: Размер, вес или описание
+        type: text
+      - name: sample
+        label: Изображение создано ИИ
+        type: boolean
+        default: false
+        description: Для своего фото выключите эту отметку.
+  - name: flavors
+    label: Начинки
+    type: file
+    path: content/flavors.json
+    list: true
+    fields:
+      - name: name
+        label: Название начинки
+        type: string
+        required: true
+      - name: detail
+        label: Состав и описание
+        type: text
+        required: true
+      - name: price
+        label: Цена или доплата
+        type: string
+      - name: photo
+        label: Фото в разрезе
+        type: image
+  - name: settings
+    label: Контакты и приём заказов
+    type: file
+    path: content/settings.json
+    fields:
+      - name: city
+        label: Город
+        type: string
+      - name: instagram
+        label: Имя в Instagram
+        type: string
+        description: Без @, например my_cakes. Оставьте пустым, чтобы скрыть ссылку.
+      - name: max
+        label: Ссылка на профиль в MAX
+        type: string
+        description: Скопируйте полную ссылку из приложения MAX, начиная с https://max.ru/
+      - name: paused
+        label: Приостановить приём заказов
+        type: boolean
+        default: false
+      - name: notice
+        label: Объявление
+        description: Например, с какого числа будут свободные даты.
+        type: text

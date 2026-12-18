@@ -26,6 +26,7 @@ jobs:
           persist-credentials: false
       - name: Check static files
         run: |
+          node build.mjs
           node --check public/content.js
           node --check public/main.js
           test -s public/index.html

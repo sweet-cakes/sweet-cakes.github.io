@@ -2,7 +2,8 @@
 
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
-const { name: brand, city, instagram, cakes, flavors, demo } = bakery;
+const { city, cakes, flavors, paused, notice } = bakery;
+const brand = "Нужен тортик";
 document.title = brand + " — домашние торты на заказ" + (city ? " · " + city : "");
 all("[data-name]").forEach(el => el.textContent = brand);
 all("[data-city]").forEach(el => {
@@ -43,38 +44,79 @@ for (const modal of all("dialog")) {
   });
 }
 
-for (const account of all(".social")) {
-  if (instagram) {
-    account.href = "https://www.instagram.com/" + encodeURIComponent(instagram) + "/";
-    account.target = "_blank";
-    account.rel = "noopener noreferrer";
-    account.hidden = false;
-  } else {
-    account.onclick = event => {
-      event.preventDefault();
-      $("#instagram").showModal();
-    };
-  }
-}
-
 const gallery = $(".cards");
 const detail = $("#detail");
 const request = $("#request");
 const form = $("#form");
-const result = $("#result");
 const date = $("#date");
 
-function showForm() {
-  result.hidden = true;
-  form.hidden = false;
-  const now = new Date();
-  date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const handle = bakery.instagram?.trim().replace(/^@/, "");
+const instagram = /^(?!.*\.\.)[\w][\w.]{0,29}$/.test(handle || "") && !handle.endsWith(".") ? handle : "";
+const maxProfile = bakery.max?.trim() || "";
+const max = /^https:\/\/max\.ru\/[a-z0-9_-][^\s]*$/i.test(maxProfile) ? maxProfile : "";
+const available = Boolean(max || instagram);
+
+function contactLink(url, label) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = "btn";
+  link.textContent = label;
+  return link;
 }
+
+for (const account of all(".social")) {
+  if (instagram) {
+    account.href = "https://www.instagram.com/" + instagram + "/";
+    account.target = "_blank";
+    account.rel = "noopener noreferrer";
+  } else if (available) {
+    account.hidden = true;
+  } else {
+    account.href = "#order";
+    account.setAttribute("aria-label", "Instagram пока не подключён");
+    account.onclick = event => {
+      event.preventDefault();
+      startOrder();
+    };
+  }
+}
+
+for (const el of all("[data-notice]")) {
+  el.textContent = (paused ? "Сейчас не принимаю новые заказы. " : "") + (notice || "");
+  el.hidden = !el.textContent;
+}
+for (const container of all(".channels")) {
+  if (paused) continue;
+  if (max) container.append(contactLink(max, "Написать в MAX"));
+  if (instagram) container.append(contactLink("https://ig.me/m/" + instagram, "Написать в Instagram"));
+  if (!available && !container.closest("dialog")) {
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = "Обсудить тортик";
+    button.onclick = () => startOrder();
+    container.append(button);
+  }
+}
+$("#contact-tip").hidden = paused || !available;
+$("#draft").hidden = paused;
+$("#draft").open = false;
+if (!available && !paused) {
+  $("#request-title").textContent = "Связь пока не подключена";
+  $("#contact-tip").textContent = "Это демо. Можно подготовить текст, но отправить его с сайта пока нельзя.";
+  $("#contact-tip").hidden = false;
+}
+if (paused) $("#request-title").textContent = "Приём заказов";
+$("#share").hidden = $("#share-hint").hidden = !max;
 function startOrder(cake, flavor) {
   document.querySelector("dialog[open]")?.close();
   if (cake) $("#type").value = cake;
   if (flavor) $("#flavor").value = flavor;
-  showForm();
+  $("#draft").open = false;
+  const now = new Date();
+  date.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  updateDraft();
   request.showModal();
 }
 all("[data-order]").forEach(button => button.onclick = () => startOrder());
@@ -84,14 +126,25 @@ function makePhoto(cake) {
   photo.className = "photo";
   const image = new Image();
   image.alt = "";
-  image.src = cake.photo;
+  image.loading = "lazy";
+  image.src = cake.photo.startsWith("photos/") ? cake.photo.split("/").map(encodeURIComponent).join("/") : cake.photo;
   photo.append(image);
   return photo;
 }
 
-if (!demo) {
-  $("#gallery-title").textContent = "Мои работы";
-  $("#disclosure").hidden = $("#demo-label").hidden = true;
+const samples = cakes.filter(cake => cake.sample);
+$("#gallery-title").textContent = samples.length ? "Идеи оформления" : "Мои работы";
+$("#disclosure").hidden = !samples.length;
+if (samples.length < cakes.length) $("#disclosure").textContent = "Примеры с пометкой «ИИ» созданы для вдохновения";
+if (!cakes.length) {
+  $("#ideas").hidden = true;
+  $("nav a[href='#ideas']").hidden = true;
+  $(".copy .btn").href = flavors.length ? "#flavors" : "#order";
+  $(".copy .btn").firstChild.textContent = flavors.length ? "Выбрать начинку" : "Как заказать";
+}
+if (!flavors.length) {
+  $("#flavors").hidden = true;
+  $("nav a[href='#flavors']").hidden = true;
 }
 for (const cake of cakes) {
   const label = cake.name + (cake.price ? " · " + cake.price : "");
@@ -99,6 +152,12 @@ for (const cake of cakes) {
   const card = document.createElement("button");
   card.className = "card";
   card.append(makePhoto(cake), cake.name);
+  if (cake.sample) {
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = "ИИ";
+    card.firstChild.append(badge);
+  }
   if (cake.price) {
     const price = document.createElement("small");
     price.textContent = cake.price;
@@ -106,6 +165,9 @@ for (const cake of cakes) {
   }
   card.onclick = () => {
     $("#photo").replaceChildren(makePhoto(cake));
+    $("#demo-label").hidden = !cake.sample;
+    $("#description").hidden = !cake.detail;
+    $("#description").textContent = cake.detail || "";
     $("#design").textContent = label;
     $("#like").onclick = () => startOrder(cake.name);
     detail.showModal();
@@ -123,6 +185,7 @@ function updateGallery() {
   $(".previous").hidden = $(".next").hidden = !overflow;
 }
 function rotate(forward) {
+  if (!gallery.children.length) return;
   if (forward) gallery.append(gallery.firstElementChild);
   else gallery.prepend(gallery.lastElementChild);
   updateGallery();
@@ -143,49 +206,51 @@ for (const flavor of flavors) {
   $("#flavor").add(new Option(flavor.name));
   const row = document.createElement("details");
   const title = document.createElement("summary");
-  title.textContent = flavor.name;
+  title.textContent = flavor.name + (flavor.price ? " · " + flavor.price : "");
   const text = document.createElement("p");
   text.textContent = flavor.detail;
   const button = document.createElement("button");
   button.className = "link";
-  button.textContent = "Выбрать начинку";
+  button.textContent = "Обсудить начинку";
   button.onclick = () => startOrder(null, flavor.name);
-  row.append(title, text, button);
+  row.append(title);
+  if (flavor.photo) row.append(makePhoto(flavor));
+  row.append(text, button);
   $("#options").append(row);
 }
 
 const message = $("#message");
-$("#hint").textContent = instagram
-  ? "Скопируйте заявку и отправьте её в личные сообщения в Instagram."
-  : "Это черновик. Отправка пока не подключена, текст можно скопировать и сохранить.";
-form.onsubmit = event => {
-  event.preventDefault();
-  const day = date.value.split("-").reverse().join(".");
+function updateDraft() {
   const cake = $("#type").value;
   const flavor = $("#flavor").value;
-  const notes = $("#extra").value.trim();
+  const day = date.value.split("-").reverse().join(".");
+  const guests = $("#guests").value;
+  $("#selection").textContent = [cake, flavor].filter(Boolean).join(" · ");
+  $("#selection").hidden = !(cake || flavor) || paused;
   message.value = [
-    "Здравствуйте! Хочу заказать торт на " + day + ".",
-    "Гостей — " + $("#guests").value + ".",
-    cake ? "Нравится оформление «" + cake + "»." : "Нужна помощь с оформлением.",
-    flavor ? "Начинка — " + flavor + "." : "Посоветуйте начинку, пожалуйста.",
-    notes,
-    "Свободна ли дата и сколько будет стоить торт?"
+    "Здравствуйте! Хочу заказать торт" + (day ? " на " + day : "") + ".",
+    guests && "Гостей — " + guests + ".",
+    cake && "Нравится оформление «" + cake + "».",
+    flavor && "Начинка — " + flavor + ".",
+    $("#extra").value.trim(),
+    day ? "Свободна ли дата и сколько будет стоить торт?" : "Подскажите, пожалуйста, стоимость."
   ].filter(Boolean).join("\n");
   $("#status").textContent = "";
-  form.hidden = true;
-  result.hidden = false;
-  $("#copy").focus();
+  message.hidden = true;
+  if (max) $("#share").href = "https://max.ru/:share?text=" + encodeURIComponent(message.value);
+}
+form.oninput = updateDraft;
+$("#share").onclick = event => {
+  if (!form.reportValidity()) event.preventDefault();
 };
-$("#back").onclick = () => {
-  showForm();
-  $("#type").focus();
-};
-$("#copy").onclick = async () => {
+form.onsubmit = async event => {
+  event.preventDefault();
+  updateDraft();
   try {
     await navigator.clipboard.writeText(message.value);
     $("#status").textContent = "Текст скопирован";
   } catch {
+    message.hidden = false;
     message.focus();
     message.select();
     $("#status").textContent = "Текст выделен. Выберите «Копировать» в меню устройства.";

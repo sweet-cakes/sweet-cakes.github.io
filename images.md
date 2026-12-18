@@ -2,11 +2,11 @@
 
 Встроенный ImageGen создал изображения для раздела «Идеи оформления». Они не показывают реальные работы кондитера. Основной рисунок, логотип и фоновый узор выполнены в SVG отдельно.
 
-## public/art/heart.webp
+## public/photos/heart.webp
 
 Use case: photorealistic-natural. Asset type: a striking editorial patisserie hero food photograph, landscape 5:4. Full-bleed pale pastel baby blush pink seamless studio background and matching tabletop with no horizon. Centered large in the frame an absolutely gorgeous vintage HEART-shaped ivory white piped buttercream cake with thick ruffled frilly ivory shell border on top and bottom, incredibly detailed intricate double swags of ivory piped cream around sides, tiny red piped hearts scattered on sides, and about 8 glossy real ruby-red cherries with long upward curling stems evenly spaced on ivory rosettes around the upper rim. Top center is plain blank white frosting. Very clearly defined heart shape, pointed tip towards viewer, slight rotation. On a low ornate antique reflective scalloped silver serving platter with an embossed rim sitting directly on the surface. Two loose red cherries with stems lying left foreground and a single one on the table at right. A narrow, dark cherry-red flowing silky satin ribbon trails in a loose loop on table from the far right behind the cake and curls along bottom right edge. NO other props. Beautiful directional daylight from upper left, soft real shadows to right, luminous tactile ivory frosting, rich reds, playful chic art direction. Shot from slightly above at 32 degrees to show both top and sides. Subject fills frame with full silver platter visible, small breathing room top and bottom, cake is 66% of picture width. Real life artisanal bakery, premium cookbook photography with delicate film grain, highly appetizing and realistic. No typography, letters, graphics, candles, signs, people, gradients, or watermark.
 
-## public/art/bento.webp, public/art/bows.webp, public/art/chocolate.webp
+## public/photos/bento.webp, public/photos/bows.webp, public/photos/chocolate.webp
 
 Из исходного листа взяты первые три кадра. Четвёртый исключён из проекта.
 

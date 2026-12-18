@@ -1,0 +1,6 @@
+[
+  { "name": "Бенто с вишней", "photo": "/photos/bento.webp", "sample": true },
+  { "name": "Сердце с вишнями", "photo": "/photos/heart.webp", "sample": true },
+  { "name": "Розовый с бантами", "photo": "/photos/bows.webp", "sample": true },
+  { "name": "Шоколад и ягоды", "photo": "/photos/chocolate.webp", "sample": true }
+]
