@@ -24,16 +24,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check static files
+      - name: Build and check versioned site
         run: |
-          node build.mjs
-          node --check public/content.js
-          node --check public/main.js
-          test -s public/index.html
-          sed -i '/<head>/a\  <meta name="robots" content="noindex">' public/index.html
+          node build.mjs --pages
+          node --check dist/content.js
+          node --check dist/main.js
+          node --check dist/updates.js
+          test -s dist/index.html
+          test -s dist/version.txt
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: public
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,6 +1,7 @@
 /kroshka.html
 /nuzhen-tortik.html
 /public/content.js
+/dist/
 node_modules/
 .env
 .env.*
