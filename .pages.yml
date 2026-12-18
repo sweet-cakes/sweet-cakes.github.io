@@ -51,6 +51,19 @@ content:
       - name: photo
         label: Фото в разрезе
         type: image
+  - name: cover
+    label: Главное фото
+    type: file
+    path: content/cover.json
+    fields:
+      - name: photo
+        label: Своя фотография торта
+        type: image
+        description: Выберите свою работу с тортом по центру. Если поле пустое, показывается пример с отметкой ИИ.
+      - name: description
+        label: Что изображено на фотографии
+        type: string
+        description: Короткое описание для тех, кто пользуется экранным диктором.
   - name: settings
     label: Контакты и приём заказов
     type: file

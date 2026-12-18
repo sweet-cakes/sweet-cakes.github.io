@@ -4,6 +4,14 @@ const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const { city, cakes, flavors, paused, notice } = bakery;
 const brand = "Нужен тортик";
+const photoURL = path => path.startsWith("photos/") ? path.split("/").map(encodeURIComponent).join("/") : path;
+if (bakery.cover?.photo) {
+  const cover = $(".cake");
+  cover.src = photoURL(bakery.cover.photo);
+  cover.alt = bakery.cover.description || "Торт домашней кондитерской «Нужен тортик»";
+  cover.classList.add("custom-cover");
+  $(".hero-credit").hidden = true;
+}
 document.title = brand + " — домашние торты на заказ" + (city ? " · " + city : "");
 all("[data-name]").forEach(el => el.textContent = brand);
 all("[data-city]").forEach(el => {
@@ -127,7 +135,7 @@ function makePhoto(cake) {
   const image = new Image();
   image.alt = "";
   image.loading = "lazy";
-  image.src = cake.photo.startsWith("photos/") ? cake.photo.split("/").map(encodeURIComponent).join("/") : cake.photo;
+  image.src = photoURL(cake.photo);
   photo.append(image);
   return photo;
 }
