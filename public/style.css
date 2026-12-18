@@ -142,7 +142,7 @@ h1 em { font-weight: 600; letter-spacing: -.06em }
 .heart { position: absolute; width: .41em; overflow: visible; margin: .03em 0 0 .14em; fill: none; stroke: var(--berry); stroke-width: 4.4; stroke-linejoin: round; stroke-linecap: round; transform: rotate(11deg) }
 .copy p { font-size: clamp(16px,1.35vw,20px); line-height: 1.55; margin: 0 0 1.6em }
 .picture { position: relative; align-self: center }
-.cake { display: block; width: 105%; height: auto; margin: 0 0 -4% -1% }
+.cake { display: block; width: 94%; height: auto; margin: -2% 0 1% 6% }
 .note { position: absolute; top: 2%; left: -3%; font: 500 clamp(31px,3.15vw,50px)/1 Caveat,cursive; color: var(--berry); transform: rotate(-11deg) }
 .note svg { position: absolute; top: 115%; left: 35%; width: 68%; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transform: rotate(16deg) }
 .pink { position: relative; background: var(--pink); padding: 60px 0 90px; text-align: center }
@@ -254,7 +254,7 @@ dialog .channels .btn { margin: 0 }
   .copy p { margin: 0 auto 21px; font-size: 15px; width: min(96%,320px); text-wrap: balance }
   .btn:not(.small) { font-size: 16px; min-height: 52px; padding-inline: 24px; gap: 14px }
   .picture { width: min(100%,440px); margin-top: 24px }
-  .cake { width: 110%; margin: 0 -5% }
+  .cake { width: 96%; margin: 0 2% 6% }
   .note { left: 0; top: -4%; font-size: clamp(22px,6.4vw,32px) }
   .pattern { mask-image: radial-gradient(ellipse 40% 42% at 50% 30%, #0001 10%, #000 100%) }
   .pattern::before { background-size: 350px auto }
