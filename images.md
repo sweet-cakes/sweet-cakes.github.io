@@ -1,8 +1,23 @@
 # Фотографии десертов
 
-Все текущие работы основаны на предоставленных снимках. Снимки без ретуши конвертированы в WebP. Изображения для витрины обработаны встроенным ImageGen по исходным фотографиям. Из-за генеративной обработки мелкие детали декора, фактуры и слоёв могут отличаться. В каждой карточке доступны исходные снимки.
+Все текущие работы основаны на предоставленных снимках. Изображения для витрины обработаны встроенным ImageGen по исходным фотографиям. Из-за генеративной обработки мелкие детали декора, фактуры и слоёв могут отличаться. В галерее оставлены разные ракурсы без дублей. Дополнительные снимки упаковки и порций конвертированы в WebP.
 
 Файлы находятся в [public/photos](public/photos). Второй, искусственно созданный референс «Молочной птички» не использовался при обработке.
+
+## berry-cloud.webp
+
+Use case: lighting-weather
+Image 1 is the edit target. Very gentle photographic color and light correction of this exact homemade berry mousse cake photograph for a bakery catalogue. Retain the framing and perspective. Slightly soften the glare on the pale blush frosting, lift shadows in the chocolate sponge a touch and gently balance the warmth for a soft natural window-light look. Preserve the actual cake as photographed, with all irregularities, crumbs, exact purple piped marks and green swirls, silver pearls, proportions, three dark sponge layers, upper deep red berry layer, lower pink mousse layer, fine lilac cream borders and V-shaped cut. Keep the flowers, marble board, lilac cloth and blueberries where they are. Preserve natural texture and the original handcrafted edges. No added elements or lettering, no redesign, no smoothing of the layers, no change of viewpoint. Single full-bleed photograph.
+
+## cupcakes.webp
+
+Use case: lighting-weather
+Image 1 is the edit target. Subtle natural color correction of this exact bakery product photograph. Gently balance the warm cast on the white box, soften the harshest highlights on the sugar pearls and lift shadows very slightly in the paper liners. Keep the olive-green frosting, its exact uneven piped swirls, white pearl sprinkles and burgundy liners as photographed. Preserve the exact nine cupcakes in three rows of three, with the rightmost cupcake partly out of frame as in the original. Same open white box, tissue, green ribbon bow, dark wood, whisk, piping bag, spatula and flowers in their original places. Preserve viewpoint, vertical composition, shadows and handcrafted texture. No additional toppings, fruit, objects, text, watermarks or collage. A single full-bleed natural photograph.
+
+## ruby.webp
+
+Use case: precise-object-edit
+Image 1 is the edit target. Remove only the two overlaid burgundy graphic stickers, one at the top right with the price and the other at the bottom left with a bag icon and the minimum order. Fill just those tiny regions with the natural existing softly lit beige tabletop. Keep the actual physical paper tag on the bow with the exact inscription "Сладкого настроения" and heart intact. Preserve every other detail: square framing, original diagonal kraft gift box, transparent window, burgundy ribbon, bow, the exact arrangement, number and varying lengths of the chocolate bars with their irregular ruby-red crumbs, white flowers, scattered crumbs, warm natural sunlight and shadows. This is the same catalogue photograph with no overlay graphics. Do not redesign, restyle, add or remove any part of the actual product.
 
 ## snickers-box.webp
 

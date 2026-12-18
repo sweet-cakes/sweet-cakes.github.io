@@ -2,12 +2,12 @@
   {
     "name": "Сникерс",
     "detail": "Шоколадные коржи, нежный крем, домашняя карамель и дроблёные орехи.",
-    "photo": "/photos/snickers-inside.webp"
+    "photo": "/photos/snickers-slice.webp"
   },
   {
     "name": "Медовик",
     "detail": "Тонкие медовые коржи и сметанный крем с лёгкой кислинкой.",
-    "photo": "/photos/medovik-inside.webp"
+    "photo": "/photos/medovik-slice.webp"
   },
   {
     "name": "Пломбир",
@@ -17,6 +17,11 @@
   {
     "name": "Молочная птичка",
     "detail": "Тонкие бисквитные коржи с воздушным молочным суфле.",
-    "photo": "/photos/milk-original.webp"
+    "photo": "/photos/milk.webp"
+  },
+  {
+    "name": "Ягодное облако",
+    "detail": "Мягкий бисквит, крем-чиз и воздушный ягодный мусс.",
+    "photo": "/photos/berry-cloud.webp"
   }
 ]

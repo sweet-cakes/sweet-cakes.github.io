@@ -2,32 +2,29 @@
   {
     "name": "Сникерс",
     "photo": "/photos/snickers-slice.webp",
-    "caption": "Разрез · с ретушью",
+    "caption": "В разрезе",
     "size": "2,5 кг",
     "price": "3 000 ₽",
     "detail": "Между шоколадными коржами — нежный крем, мягкая домашняя карамель и дроблёные орехи.",
     "views": [
-      { "photo": "/photos/snickers-gift.webp", "caption": "В подарочной коробке" },
-      { "photo": "/photos/snickers-inside.webp", "caption": "Разрез без ретуши" }
+      { "photo": "/photos/snickers-box.webp", "caption": "В подарочной коробке" }
     ]
   },
   {
     "name": "Медовик",
     "photo": "/photos/medovik.webp",
-    "caption": "Оформление · с ретушью",
+    "caption": "Оформление с голубикой",
     "size": "2,5 кг",
     "price": "3 000 ₽",
     "detail": "Тонкие коржи на натуральном мёде пропитываю кремом из сметаны и сахара. Торт получается мягким, с лёгкой кислинкой.",
     "views": [
-      { "photo": "/photos/medovik-slice.webp", "caption": "Разрез · с ретушью" },
-      { "photo": "/photos/medovik-birthday.webp", "caption": "Оформление без ретуши" },
-      { "photo": "/photos/medovik-inside.webp", "caption": "Разрез без ретуши" }
+      { "photo": "/photos/medovik-slice.webp", "caption": "В разрезе" }
     ]
   },
   {
     "name": "Шоколадные медианты",
     "photo": "/photos/mediants.webp",
-    "caption": "Медианты · с ретушью",
+    "caption": "С зёрнами граната",
     "size": "6 шт.",
     "price": "1 500 ₽",
     "set": true,
@@ -40,22 +37,43 @@
   {
     "name": "Пломбир",
     "photo": "/photos/plombir.webp",
-    "caption": "Оформление · с ретушью",
+    "caption": "Оформление с гранатом",
     "detail": "Бисквитный торт с прослойкой «Пломбир». По краю — кремовые завитки и зёрна граната.",
     "views": [
-      { "photo": "/photos/plombir-box.webp", "caption": "Порция в коробке" },
-      { "photo": "/photos/plombir-original.webp", "caption": "Оформление без ретуши" }
+      { "photo": "/photos/plombir-box.webp", "caption": "Порция в коробке" }
     ]
   },
   {
     "name": "Молочная птичка",
     "photo": "/photos/milk.webp",
-    "caption": "Разрез · с ретушью",
+    "caption": "В разрезе",
     "size": "2,5 кг",
     "price": "3 000 ₽",
-    "detail": "Три тонких бисквитных коржа и два слоя воздушного молочного суфле. Сверху — голубика.",
-    "views": [
-      { "photo": "/photos/milk-original.webp", "caption": "Разрез без ретуши" }
-    ]
+    "detail": "Три тонких бисквитных коржа и два слоя воздушного молочного суфле. Сверху — голубика."
+  },
+  {
+    "name": "Ягодное облако",
+    "photo": "/photos/berry-cloud.webp",
+    "caption": "В разрезе",
+    "size": "2,5 кг",
+    "price": "3 000 ₽",
+    "detail": "Мягкие бисквитные коржи пропитываю кремом-чиз. Между ними — воздушный мусс с ярким ягодным вкусом."
+  },
+  {
+    "name": "Ягодные капкейки",
+    "photo": "/photos/cupcakes.webp",
+    "caption": "Коробка на 9 штук",
+    "set": true,
+    "variants": ["6 шт. · 1 150 ₽", "9 шт. · 1 700 ₽"],
+    "fillings": ["Малина", "Клубника", "Вишня"],
+    "detail": "Воздушные капкейки с шапочкой крема и сочной ягодной серединкой."
+  },
+  {
+    "name": "Батончики «Рубин»",
+    "photo": "/photos/ruby.webp",
+    "caption": "В подарочной коробке",
+    "minPieces": 6,
+    "price": "130 ₽ за штуку",
+    "detail": "Батончики с рубиновой посыпкой. Упакую в крафтовую коробку и перевяжу бордовой лентой."
   }
 ]

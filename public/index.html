@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf9f2">
-  <meta name="description" content="Домашние торты «Сникерс» и «Медовик», шоколадные медианты с малиной и гранатом. Фото, состав и цены.">
+  <meta name="description" content="Домашние торты, ягодные капкейки, шоколадные медианты и батончики. Фотографии десертов, начинки и цены.">
   <title>Нужен тортик — домашние торты на заказ</title>
   <link rel="icon" href="art/slice.svg">
   <link rel="stylesheet" href="style.css">
@@ -39,7 +39,7 @@
         <div class="copy">
           <div class="eyebrow">Домашняя кондитерская</div>
           <h1 id="heading">Нужен<svg class="heart" viewBox="0 0 75 71" aria-hidden="true"><path d="M15 61C14 52-5 12 11 8 25 4 30 35 30 35S45-2 62 6C82 17 37 53 15 62Zm1-3Q21 60 41 45"/></svg><br><em>тортик?</em></h1>
-          <p>Пеку торты и делаю шоколадные десерты<br class="wide"> в подарок или просто к&nbsp;чаю.</p>
+          <p>Торты, капкейки и шоколадные десерты<br class="wide"> в подарок или просто к&nbsp;чаю.</p>
           <a class="btn" href="#ideas">Выбрать десерт<svg class="icon down"><use href="#arrow"/></svg></a>
         </div>
         <div class="picture">
@@ -73,7 +73,7 @@
         <h2 class="rays">Как заказать</h2>
         <ol>
           <li><h3>Выберите десерт</h3>В карточках можно рассмотреть торт в разрезе или посмотреть, как упакован набор.</li>
-          <li><h3>Напишите мне</h3>Укажите дату и число гостей или количество коробок. Для особого оформления можно прислать фото.</li>
+          <li><h3>Напишите мне</h3>Укажите дату и число гостей или количество десертов. Для особого оформления можно прислать фото.</li>
           <li><h3>Обсудим детали</h3>Я проверю дату, помогу с размером и назову цену. Заказ подтвердим в переписке.</li>
         </ol>
         <p data-notice hidden></p>
@@ -107,11 +107,14 @@
       <summary>Подготовить сообщение</summary>
       <form id="form">
         <label>Десерт<select id="type"><option value="">Обсудим вместе</option></select></label>
+        <label hidden>В коробке<select id="variant"></select></label>
+        <label hidden>Начинка<select id="filling"></select></label>
         <label>Начинка<select id="flavor"><option value="">Пока не знаю</option></select></label>
         <div class="pair">
           <label>Дата<input type="date" id="date"></label>
           <label id="guest-count">Гостей<input type="number" id="guests" min="1" max="9999" placeholder="8"></label>
           <label id="pack-count" hidden>Коробок<input type="number" id="packs" min="1" max="9999" value="1"></label>
+          <label id="piece-count" hidden>Штук<input type="number" id="pieces" min="1" required disabled></label>
         </div>
         <label>Пожелания<textarea id="extra" rows="2" placeholder="Повод, надпись или упаковка" maxlength="400"></textarea></label>
         <button class="btn" type="submit">Скопировать текст</button>

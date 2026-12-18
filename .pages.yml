@@ -38,6 +38,20 @@ content:
         type: boolean
         default: false
         description: Вместо количества гостей покупатель сможет указать число упаковок.
+      - name: variants
+        label: Варианты коробок с ценами
+        type: string
+        list: true
+        description: Для разных фасовок укажите каждую отдельной строкой, например «6 шт. · 1 150 ₽». Они заменят общие вес и цену.
+      - name: fillings
+        label: Начинки на выбор для этого десерта
+        type: string
+        list: true
+        description: Одна начинка в каждой строке, например «Малина».
+      - name: minPieces
+        label: Минимальный заказ в штуках
+        type: number
+        description: Только для поштучной продажи. Укажите цену за штуку в поле «Цена».
       - name: views
         label: Дополнительные фотографии
         type: object
